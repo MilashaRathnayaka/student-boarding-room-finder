@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Admin;
+use Inertia\Inertia;
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
@@ -75,8 +76,9 @@ Route::get('/owner/login', [AuthController::class, 'ownerLogin'])
 Route::post('/owner/login', [AuthController::class, 'ownerAuthenticate'])
     ->name('owner.authenticate');
 
-Route::get('/admin/login', [AuthController::class, 'adminLogin'])
-    ->name('admin.login');
+Route::get('/admin/login', function () {
+    return Inertia::render('Admin/Auth/Login');
+})->name('admin.login');
 
 Route::post('/admin/login', [AuthController::class, 'adminAuthenticate'])
     ->name('admin.authenticate');
@@ -532,3 +534,19 @@ Route::get('/contact', function () {
 Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store');
 
+// React Home Page Test
+Route::get('/react-test', function () {
+    return Inertia::render('Home');
+})->name('react.home');
+
+
+Route::get('/locations', function () {
+    return Inertia::render('Locations');
+})->name('locations.index');
+
+
+Route::get('/accommodations/{city}', function ($city) {
+    return Inertia::render('AccommodationListings', [
+        'city' => $city,
+    ]);
+})->name('accommodations.city');

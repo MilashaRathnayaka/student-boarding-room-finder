@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Inertia\Inertia;
 use App\Models\Student;
 use App\Models\Owner;
 use App\Models\Boarding;
@@ -15,48 +16,40 @@ class AdminController extends Controller
     // Admin Dashboard
     // =========================
 
-    public function dashboard()
-    {
-        // Admin Login Check
-        if (!session()->has('admin_id')) {
-
-            return redirect()
-                ->route('admin.login')
-                ->with('error', 'Please login as an administrator.');
-        }
-
-
-        $students = Student::count();
-
-        $owners = Owner::count();
-
-        $boardings = Boarding::count();
-
-        $pendingOwners = Owner::where(
-            'status',
-            'pending'
-        )->count();
-
-        $pendingBoardings = Boarding::where(
-            'status',
-            'pending'
-        )->count();
-
-        $bookings = Booking::count();
-
-
-        return view(
-            'admin.dashboard',
-            compact(
-                'students',
-                'owners',
-                'boardings',
-                'pendingOwners',
-                'pendingBoardings',
-                'bookings'
-            )
-        );
+  
+public function dashboard()
+{
+    // Admin Login Check
+    if (!session()->has('admin_id') || session('user_role') !== 'admin') {
+        return redirect()
+            ->route('admin.login')
+            ->with('error', 'Please login as an administrator.');
     }
+
+    $students = Student::count();
+
+    $owners = Owner::count();
+
+    $boardings = Boarding::count();
+
+    $pendingOwners = Owner::where('status', 'pending')->count();
+
+    $pendingBoardings = Boarding::where('status', 'pending')->count();
+
+    $bookings = Booking::count();
+
+    return Inertia::render('Admin/Dashboard', [
+        'statistics' => [
+            'students' => $students,
+            'owners' => $owners,
+            'boardings' => $boardings,
+            'pendingOwners' => $pendingOwners,
+            'pendingBoardings' => $pendingBoardings,
+            'bookings' => $bookings,
+        ],
+        'adminUsername' => session('admin_username'),
+    ]);
+}
 
 
     // =========================
