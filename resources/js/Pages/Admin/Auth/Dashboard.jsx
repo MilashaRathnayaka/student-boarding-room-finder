@@ -4,6 +4,49 @@ import { Head, Link } from '@inertiajs/react';
 
 export default function Dashboard({ statistics, adminUsername }) {
 
+    const menuItems = [
+    {
+        name: 'Dashboard',
+        href: '/admin/dashboard',
+        icon: '▦',
+    },
+    {
+        name: 'Students',
+        href: '/admin/students',
+        icon: '♙',
+    },
+    {
+        name: 'Owners',
+        href: '/admin/owners',
+        icon: '♧',
+    },
+    {
+        name: 'Pending Owners',
+        href: '/admin/pending-owners',
+        icon: '◷',
+    },
+    {
+        name: 'Pending Accommodations',
+        href: '/admin/pending-boardings',
+        icon: '⌂',
+    },
+    {
+        name: 'Approved Accommodations',
+        href: '/admin/approved-boardings',
+        icon: '✓',
+    },
+    {
+        name: 'Bookings',
+        href: '/admin/bookings',
+        icon: '▤',
+    },
+    {
+        name: 'Contact Messages',
+        href: '/admin/contact-messages',
+        icon: '✉',
+    },
+];
+
 const statisticCards = [
     {
         title: 'Total Students',
