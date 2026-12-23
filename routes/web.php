@@ -16,7 +16,6 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SavedBoardingController;
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\OwnerRegistrationController;
 
 
 /*
