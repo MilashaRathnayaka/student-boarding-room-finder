@@ -16,6 +16,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SavedBoardingController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\OwnerRegistrationController;
 
 
 /*
@@ -215,6 +216,8 @@ Route::post('/student/bookings/reviews', [ReviewController::class, 'store'])
 Route::get('/student/bookings/{id}', [BookingController::class, 'show'])
     ->name('student.bookings.show');
 
+/*
+|--------------------------------------------------------------------------
 
 /*
 |--------------------------------------------------------------------------
@@ -222,12 +225,15 @@ Route::get('/student/bookings/{id}', [BookingController::class, 'show'])
 |--------------------------------------------------------------------------
 */
 
-Route::get('/owner/register', [OwnerRegistrationController::class, 'create'])
-    ->name('owner.register');
+Route::get('/owner/register', [
+    OwnerRegistrationController::class,
+    'create'
+])->name('owner.register');
 
-Route::post('/owner/register', [OwnerRegistrationController::class, 'store'])
-    ->name('owner.store');
-
+Route::post('/owner/register', [
+    OwnerRegistrationController::class,
+    'store'
+])->name('owner.store');
 
 /*
 |--------------------------------------------------------------------------
@@ -551,5 +557,4 @@ Route::get('/accommodations/{city}', function ($city) {
         'city' => $city,
     ]);
 })->name('accommodations.city');
-
 
