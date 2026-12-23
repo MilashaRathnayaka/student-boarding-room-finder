@@ -1,4 +1,3 @@
-
 import React, { useMemo, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 

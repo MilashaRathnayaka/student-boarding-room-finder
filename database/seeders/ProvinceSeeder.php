@@ -1,29 +1,37 @@
-
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+namespace Database\Seeders;
 
-return new class extends Migration
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+class ProvinceSeeder extends Seeder
 {
-    public function up(): void
+    public function run(): void
     {
-        Schema::table('provinces', function (Blueprint $table) {
-            $table->string('name')->unique();
-            $table->string('slug')->unique();
-            $table->boolean('is_active')->default(true);
-        });
-    }
+        $provinces = [
+            'Western',
+            'Central',
+            'Southern',
+            'Northern',
+            'Eastern',
+            'North Western',
+            'North Central',
+            'Uva',
+            'Sabaragamuwa',
+        ];
 
-    public function down(): void
-    {
-        Schema::table('provinces', function (Blueprint $table) {
-            $table->dropColumn([
-                'name',
-                'slug',
-                'is_active'
-            ]);
-        });
+        foreach ($provinces as $name) {
+            DB::table('provinces')->updateOrInsert(
+                ['slug' => Str::slug($name)],
+                [
+                    'name' => $name,
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            );
+        }
     }
-};
+}
