@@ -221,10 +221,10 @@ Route::get('/student/bookings/{id}', [BookingController::class, 'show'])
 |--------------------------------------------------------------------------
 */
 
-Route::get('/owner/register', [OwnerController::class, 'create'])
+Route::get('/owner/register', [OwnerRegistrationController::class, 'create'])
     ->name('owner.register');
 
-Route::post('/owner/register', [OwnerController::class, 'store'])
+Route::post('/owner/register', [OwnerRegistrationController::class, 'store'])
     ->name('owner.store');
 
 
@@ -550,4 +550,5 @@ Route::get('/accommodations/{city}', function ($city) {
         'city' => $city,
     ]);
 })->name('accommodations.city');
+
 
