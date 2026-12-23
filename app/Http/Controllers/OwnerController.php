@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Owner;
 use App\Models\Boarding;
+use Inertia\Inertia;
 
 
 class OwnerController extends Controller
@@ -15,12 +16,10 @@ class OwnerController extends Controller
     // OWNER REGISTRATION PAGE
     // =====================================================
 
-    public function create()
-    {
-        return view('owner.register');
-    }
-
-
+        public function create()
+        {
+            return Inertia::render('OwnerRegister');
+        }
     // =====================================================
     // SAVE OWNER REGISTRATION
     // =====================================================

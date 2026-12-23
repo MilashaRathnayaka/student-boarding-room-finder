@@ -550,3 +550,4 @@ Route::get('/accommodations/{city}', function ($city) {
         'city' => $city,
     ]);
 })->name('accommodations.city');
+
