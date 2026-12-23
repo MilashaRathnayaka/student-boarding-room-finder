@@ -9,6 +9,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\BoardingController;
 use App\Http\Controllers\OwnerController;
+use App\Http\Controllers\OwnerRegistrationController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ReviewController;
