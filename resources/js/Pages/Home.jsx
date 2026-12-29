@@ -32,9 +32,12 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <button className="hidden text-sm hover:text-white sm:block">
+                    <Link
+                        href="/owner/login"
+                        className="hidden text-sm hover:text-white sm:block"
+                    >
                         Login
-                    </button>
+                    </Link>
 
                     <Link
                         href="/owner/register"

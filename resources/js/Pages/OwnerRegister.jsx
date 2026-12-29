@@ -29,14 +29,14 @@ export default function OwnerRegister() {
             >
                 <div className="absolute inset-0 bg-slate-900/35" />
 
-                <div className="relative z-10 w-full max-w-lg bg-white/30 backdrop-blur-md border border-white/40 rounded-2xl shadow-2xl p-8">
+                <div className="relative z-10 w-full max-w-lg bg-[#0f2942]/75 backdrop-blur-md border border-white/25 rounded-2xl shadow-2xl p-8">
 
                     <div className="text-center mb-8">
-                        <h1 className="text-3xl font-bold text-gray-800">
+                        <h1 className="text-3xl font-bold text-white">
                             Create Owner Account
                         </h1>
 
-                        <p className="text-gray-500 mt-2">
+                        <p className="text-white/85 mt-2">
                             Register with StayFinder and list your accommodation.
                         </p>
                     </div>
@@ -45,7 +45,7 @@ export default function OwnerRegister() {
 
                         {/* Full Name */}
                         <div>
-                            <label className="block mb-2 font-medium">
+                            <label className="block mb-2 font-medium text-white">
                                 Full Name
                             </label>
 
@@ -56,7 +56,7 @@ export default function OwnerRegister() {
                                     setData("name", e.target.value)
                                 }
                                 placeholder="Enter your full name"
-                                className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-400"
+                                className="w-full border border-white/60 bg-white/15 text-white placeholder-white/75 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-white"
                             />
 
                             {errors.name && (
@@ -68,7 +68,7 @@ export default function OwnerRegister() {
 
                         {/* Email */}
                         <div>
-                            <label className="block mb-2 font-medium">
+                            <label className="block mb-2 font-medium text-white">
                                 Email Address
                             </label>
 
@@ -79,7 +79,7 @@ export default function OwnerRegister() {
                                     setData("email", e.target.value)
                                 }
                                 placeholder="Enter your email"
-                                className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-400"
+                                className="w-full border border-white/60 bg-white/15 text-white placeholder-white/75 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-white"
                             />
 
                             {errors.email && (
@@ -91,7 +91,7 @@ export default function OwnerRegister() {
 
                         {/* Phone */}
                         <div>
-                            <label className="block mb-2 font-medium">
+                            <label className="block mb-2 font-medium text-white">
                                 Phone Number
                             </label>
 
@@ -102,7 +102,7 @@ export default function OwnerRegister() {
                                     setData("phone", e.target.value)
                                 }
                                 placeholder="Enter your phone number"
-                                className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-400"
+                                className="w-full border border-white/60 bg-white/15 text-white placeholder-white/75 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-white"
                             />
 
                             {errors.phone && (
@@ -114,7 +114,7 @@ export default function OwnerRegister() {
 
                         {/* Password */}
                         <div>
-                            <label className="block mb-2 font-medium">
+                            <label className="block mb-2 font-medium text-white">
                                 Password
                             </label>
 
@@ -125,7 +125,7 @@ export default function OwnerRegister() {
                                     setData("password", e.target.value)
                                 }
                                 placeholder="Create a password"
-                                className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-400"
+                                className="w-full border border-white/60 bg-white/15 text-white placeholder-white/75 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-white"
                             />
 
                             {errors.password && (
@@ -137,7 +137,7 @@ export default function OwnerRegister() {
 
                         {/* Confirm Password */}
                         <div>
-                            <label className="block mb-2 font-medium">
+                            <label className="block mb-2 font-medium text-white">
                                 Confirm Password
                             </label>
 
@@ -151,7 +151,7 @@ export default function OwnerRegister() {
                                     )
                                 }
                                 placeholder="Confirm your password"
-                                className="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-400"
+                                className="w-full border border-white/60 bg-white/15 text-white placeholder-white/75 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-white"
                             />
                         </div>
 
@@ -168,11 +168,11 @@ export default function OwnerRegister() {
 
                     </form>
 
-                    <p className="text-center text-gray-600 mt-6">
+                    <p className="text-center text-white/90 mt-6">
                         Already have an account?{" "}
                         <Link
                             href="/owner/login"
-                            className="text-[#4682A9] font-semibold"
+                            className="text-white font-semibold underline hover:text-blue-200"
                         >
                             Login
                         </Link>
@@ -180,8 +180,8 @@ export default function OwnerRegister() {
 
                     <div className="text-center mt-4">
                         <Link
-                            href="/"
-                            className="text-sm text-gray-500 hover:underline"
+                            href="/react-test"
+                            className="text-sm text-white/90 hover:text-white hover:underline"
                         >
                             Back to Home
                         </Link>

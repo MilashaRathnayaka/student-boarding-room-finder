@@ -335,7 +335,7 @@ class AuthController extends Controller
 
     public function ownerLogin()
     {
-        return view('auth.owner-login');
+        return \Inertia\Inertia::render('OwnerLogin');
     }
 
 
