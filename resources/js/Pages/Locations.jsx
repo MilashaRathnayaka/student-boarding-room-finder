@@ -339,13 +339,19 @@ export default function Locations() {
                     {/* Login & Sign Up */}
                     <div className="flex items-center gap-3">
 
-                        <button className="hidden text-sm hover:text-white sm:block">
+                        <Link
+                            href="/owner/login"
+                            className="hidden text-sm hover:text-white sm:block"
+                        >
                             Login
-                        </button>
+                        </Link>
 
-                        <button className="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#4682A9] hover:bg-[#E5EEF5]">
+                        <Link
+                            href="/owner/register"
+                            className="rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-[#4682A9] hover:bg-[#E5EEF5]"
+                        >
                             Sign Up
-                        </button>
+                        </Link>
 
                     </div>
 
@@ -460,11 +466,10 @@ export default function Locations() {
                                                     setSelectedDistrict(province.districts[0]);
                                                     setSelectedCity('');
                                                 }}
-                                                className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition ${
-                                                    selectedProvince.name === province.name
-                                                        ? 'border-[#4682A9] bg-[#EAF2F8] text-[#263746]'
-                                                        : 'border-gray-100 bg-white text-gray-600 hover:bg-gray-50'
-                                                }`}
+                                                className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition ${selectedProvince.name === province.name
+                                                    ? 'border-[#4682A9] bg-[#EAF2F8] text-[#263746]'
+                                                    : 'border-gray-100 bg-white text-gray-600 hover:bg-gray-50'
+                                                    }`}
                                             >
 
                                                 <span className="font-semibold">
@@ -533,11 +538,10 @@ export default function Locations() {
                                                         setSelectedDistrict(district);
                                                         setSelectedCity('');
                                                     }}
-                                                    className={`flex items-center justify-between rounded-xl border px-4 py-4 text-left transition ${
-                                                        selectedDistrict === district
-                                                            ? 'border-[#A7C7E7] bg-white/20 text-white'
-                                                            : 'border-white/15 bg-white/5 text-white hover:border-[#A7C7E7] hover:bg-white/10'
-                                                    }`}
+                                                    className={`flex items-center justify-between rounded-xl border px-4 py-4 text-left transition ${selectedDistrict === district
+                                                        ? 'border-[#A7C7E7] bg-white/20 text-white'
+                                                        : 'border-white/15 bg-white/5 text-white hover:border-[#A7C7E7] hover:bg-white/10'
+                                                        }`}
                                                 >
 
                                                     <span>{district}</span>
@@ -553,7 +557,7 @@ export default function Locations() {
 
                                     </div>
 
-                               {/* Cities and Towns Directory */}
+                                    {/* Cities and Towns Directory */}
                                     <div className="mt-10 border-t border-white/15 pt-8">
 
                                         <div className="mb-5 flex items-center justify-between">
@@ -576,43 +580,42 @@ export default function Locations() {
 
                                         </div>
 
- 
-{(citiesByDistrict[selectedDistrict] || []).length > 0 ? (
 
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                        {(citiesByDistrict[selectedDistrict] || []).length > 0 ? (
 
-        {citiesByDistrict[selectedDistrict].map((city) => (
+                                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
-            <Link
-                key={city}
-                href={`/accommodations/${encodeURIComponent(city.replace(/\s+/g, '-'))}`}
-                className={`flex items-center justify-between rounded-xl border px-4 py-4 transition-all duration-200 ${
-                    selectedCity === city
-                        ? 'border-[#A7C7E7] bg-white/20 text-white'
-                        : 'border-white/15 bg-white/5 text-white hover:border-[#A7C7E7] hover:bg-white/10'
-                }`}
-            >
-                <span>{city}</span>
+                                                {citiesByDistrict[selectedDistrict].map((city) => (
 
-                <span className="text-[#A7C7E7]">
-                    →
-                </span>
+                                                    <Link
+                                                        key={city}
+                                                        href={`/accommodations/${encodeURIComponent(city.replace(/\s+/g, '-'))}`}
+                                                        className={`flex items-center justify-between rounded-xl border px-4 py-4 transition-all duration-200 ${selectedCity === city
+                                                            ? 'border-[#A7C7E7] bg-white/20 text-white'
+                                                            : 'border-white/15 bg-white/5 text-white hover:border-[#A7C7E7] hover:bg-white/10'
+                                                            }`}
+                                                    >
+                                                        <span>{city}</span>
 
-            </Link>
+                                                        <span className="text-[#A7C7E7]">
+                                                            →
+                                                        </span>
 
-        ))}
+                                                    </Link>
 
-    </div>
+                                                ))}
 
-) : (
+                                            </div>
 
-    <p className="rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white/70">
-        City and town information for {selectedDistrict} will be added soon.
-    </p>
+                                        ) : (
 
-)}
+                                            <p className="rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white/70">
+                                                City and town information for {selectedDistrict} will be added soon.
+                                            </p>
 
-                                      
+                                        )}
+
+
 
                                     </div>
 

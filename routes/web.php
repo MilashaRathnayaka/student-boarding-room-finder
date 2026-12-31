@@ -557,3 +557,7 @@ Route::get('/accommodations/{city}', function ($city) {
     ]);
 })->name('accommodations.city');
 
+
+Route::get('/about', function () {
+    return Inertia::render('About');
+})->name('about');

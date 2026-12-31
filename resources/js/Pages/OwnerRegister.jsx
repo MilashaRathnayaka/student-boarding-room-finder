@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Head, Link, useForm } from "@inertiajs/react";
+import Navbar from "../Components/Navbar";
 
 export default function OwnerRegister() {
     const { data, setData, post, processing, errors } = useForm({
@@ -20,6 +21,8 @@ export default function OwnerRegister() {
     return (
         <>
             <Head title="Owner Registration" />
+
+            <Navbar />
 
             <div
                 className="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat px-4 py-10"
